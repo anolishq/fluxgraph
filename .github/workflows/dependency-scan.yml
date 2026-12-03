@@ -17,5 +17,5 @@ jobs:
     uses: anolishq/.github/.github/workflows/dependency-scan.yml@b11cc3033d90ce17a35fdcffae9bff6388542f6a # v3.1
     secrets: inherit
     with:
-      triplet: x64-linux
+      triplet: x64-linux-static
       features: "tests;json;yaml;server"
