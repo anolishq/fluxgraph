@@ -5,6 +5,15 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Nightly, so a vcpkg ABI change that is not a dependency bump (a runner
+    # image or compiler update) is rebuilt and written to the binary cache here
+    # rather than on the next PR: setup-vcpkg writes the cache only on a push to
+    # main, a schedule or a dispatch (anolishq/.github#198). 09:30 UTC sits after
+    # anolis-provider-sim's 07:00 nightly, so a grpc it rebuilt with the same ABI
+    # is restored here instead of built twice at once.
+    - cron: "30 9 * * *"
 
 concurrency:
   group: fluxgraph-ci-${{ github.ref }}
@@ -19,11 +28,14 @@ jobs:
     runs-on: ubuntu-26.04
     permissions:
       pull-requests: read
+    # A schedule or dispatch event has no diff of its own: paths-filter falls
+    # back to the files of the last commit, which can match none of these and
+    # skip every lane. Those runs exist to run everything, so say so.
     outputs:
-      code: ${{ steps.filter.outputs.code }}
-      cpp: ${{ steps.cppfilter.outputs.cpp }}
-      docs: ${{ steps.docsfilter.outputs.docs }}
-      conformance: ${{ steps.conformancefilter.outputs.conformance }}
+      code: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'true' || steps.filter.outputs.code }}
+      cpp: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'true' || steps.cppfilter.outputs.cpp }}
+      docs: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'true' || steps.docsfilter.outputs.docs }}
+      conformance: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'true' || steps.conformancefilter.outputs.conformance }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
