@@ -354,7 +354,9 @@ jobs:
     name: Version 2 core (Apple clang)
     needs: [changes]
     if: needs.changes.outputs.code == 'true'
-    runs-on: macos-latest
+    # A named image, not macos-latest: on 2026-12-22, 24 and 25 no macos-latest
+    # runner picked this job up, and it was cancelled unrun (#247).
+    runs-on: macos-15
     timeout-minutes: 15
 
     steps:
