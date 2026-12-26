@@ -45,10 +45,8 @@ Rules:
 3. Repo-specific extension presets are allowed for feature matrices.
 4. Every preset must have an active owner/use-case (CI lane, script default, or documented workflow); remove unreferenced presets.
 
-## Dual-Run Policy
+## Replacing a Legacy Path
 
-During migration of legacy paths:
-
-- run legacy and new paths in parallel,
-- minimum 5 consecutive green runs,
-- preferred 10 runs before removing legacy paths.
+A legacy build, test or CI path is replaced in one change: the organization's
+deprecation rule ("Deprecation and breaking changes" in `anolishq/.github`'s
+`CONTRIBUTING.md`) applies, and an old path is kept only where it says.

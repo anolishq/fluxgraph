@@ -43,6 +43,10 @@ C++20 physics-simulation library used by Anolis providers.
 - **`include/fluxgraph/version.hpp` is the canonical version.** It carries split
   macros (`FLUXGRAPH_VERSION_MAJOR/MINOR/PATCH`) *and* the
   `FLUXGRAPH_VERSION` string — keep all four in sync when bumping.
+- **Renaming or removing anything** follows the organization's deprecation
+  rule ("Deprecation and breaking changes" in `anolishq/.github`'s
+  `CONTRIBUTING.md`): break by default, and where an old name has to stay,
+  mark it `DEPRECATED(remove-in: X.Y.Z)`.
 
 ## Backlog
 
