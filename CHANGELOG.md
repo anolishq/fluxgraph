@@ -31,14 +31,14 @@ Upgrade notes: these changes refuse graphs that used to compile or load.
 
 ### Changed
 
-- **Breaking:** `scripts/evaluate_benchmarks.py` no longer maps tick
-  results written before 1.0.2 onto the scenario metrics. Those results have
-  no `scenarios` list, and the script used to copy their
-  `benchmark_tick.simple_*` and `benchmark_tick.complex_*` metrics to
-  `scenario.tick.*.v1.*`. Checked against such a file, the policy now reports
-  each tick metric as not found: a warning in the `local` and `ci-hosted`
-  profiles, and an error, with exit status 1, in `ci-dedicated`. Re-run
-  `scripts/run_benchmarks.py` to get results with scenarios.
+- `scripts/evaluate_benchmarks.py` no longer copies the tick metrics of a
+  results file with no `scenarios` list onto `scenario.tick.*.v1.*`. No
+  release wrote such a file: `scripts/run_benchmarks.py` first shipped in
+  1.0.2 and writes `scenarios` in every release. A file from an unreleased
+  build before 1.0.2 now has no scenario tick metrics. Given as `--results` or
+  `--baseline`, the policy reports them as not found, and
+  `scripts/promote_benchmark_baseline.py` refuses it. Re-run
+  `scripts/run_benchmarks.py` to replace it.
 
 ### Fixed
 
