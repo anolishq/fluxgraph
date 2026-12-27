@@ -43,18 +43,6 @@ def flatten_metrics_from_results(doc: Dict[str, object]) -> Dict[str, float]:
                     if isinstance(key, str) and _is_number(value):
                         metrics[f"scenario.{scenario_id}.{key}"] = float(value)
 
-    # Backward-compatible aliases for pre-scenario benchmark artifacts.
-    legacy_aliases = {
-        "benchmark_tick.simple_avg_tick_us": "scenario.tick.simple.v1.avg_tick_us",
-        "benchmark_tick.simple_allocations": "scenario.tick.simple.v1.allocations",
-        "benchmark_tick.simple_alloc_per_tick": "scenario.tick.simple.v1.alloc_per_tick",
-        "benchmark_tick.complex_avg_tick_us": "scenario.tick.complex.v1.avg_tick_us",
-        "benchmark_tick.complex_allocations": "scenario.tick.complex.v1.allocations",
-        "benchmark_tick.complex_alloc_per_tick": "scenario.tick.complex.v1.alloc_per_tick",
-    }
-    for src_key, dst_key in legacy_aliases.items():
-        if src_key in metrics and dst_key not in metrics:
-            metrics[dst_key] = float(metrics[src_key])
     return metrics
 
 

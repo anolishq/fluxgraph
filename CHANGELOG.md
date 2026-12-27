@@ -29,6 +29,18 @@ Upgrade notes: these changes refuse graphs that used to compile or load.
   warning said it was tolerated while compiling then failed on the same
   parameter (#220).
 
+### Changed
+
+- `scripts/evaluate_benchmarks.py` no longer copies the tick metrics of a
+  results file with no `scenarios` list onto `scenario.tick.*.v1.*`. No
+  release wrote such a file: `scripts/run_benchmarks.py` first shipped in
+  1.0.2 and writes `scenarios` in every release. A file from an unreleased
+  build before 1.0.2 now has no scenario tick metrics. Each policy check
+  that reads them reports them as not found.
+  `scripts/promote_benchmark_baseline.py` refuses the file, unless given
+  `--include-all-metrics`, which writes a baseline without them. Re-run
+  `scripts/run_benchmarks.py` to replace it.
+
 ### Fixed
 
 - The YAML loader types a quoted or `!!str`-tagged scalar as a string, as the
