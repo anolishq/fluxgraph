@@ -29,6 +29,17 @@ Upgrade notes: these changes refuse graphs that used to compile or load.
   warning said it was tolerated while compiling then failed on the same
   parameter (#220).
 
+### Changed
+
+- **Breaking:** `scripts/evaluate_benchmarks.py` no longer maps tick
+  results written before 1.0.2 onto the scenario metrics. Those results have
+  no `scenarios` list, and the script used to copy their
+  `benchmark_tick.simple_*` and `benchmark_tick.complex_*` metrics to
+  `scenario.tick.*.v1.*`. Checked against such a file, the policy now reports
+  each tick metric as not found: a warning in the `local` and `ci-hosted`
+  profiles, and an error, with exit status 1, in `ci-dedicated`. Re-run
+  `scripts/run_benchmarks.py` to get results with scenarios.
+
 ### Fixed
 
 - The YAML loader types a quoted or `!!str`-tagged scalar as a string, as the
