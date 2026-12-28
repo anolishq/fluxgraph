@@ -15,7 +15,7 @@ permissions:
 jobs:
   metrics:
     name: Collect metrics
-    uses: anolishq/.github/.github/workflows/metrics.yml@b58b9bb03d10b2930fd752f9407aebdabb167bbc # v3
+    uses: anolishq/.github/.github/workflows/metrics.yml@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3
     with:
       tag: ${{ github.ref_name }}
 
@@ -53,7 +53,7 @@ jobs:
         run: uv sync --locked --extra dev
 
       - name: Setup vcpkg
-        uses: anolishq/.github/.github/actions/setup-vcpkg@b58b9bb03d10b2930fd752f9407aebdabb167bbc # v3.6
+        uses: anolishq/.github/.github/actions/setup-vcpkg@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
         with:
           r2-endpoint: ${{ vars.VCPKG_R2_ENDPOINT }}
           r2-bucket: ${{ vars.VCPKG_R2_BUCKET }}
@@ -125,7 +125,7 @@ jobs:
 
       - name: Create GitHub release
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           files: |
             fluxgraph-*.tar.gz
@@ -146,6 +146,6 @@ jobs:
           path: metrics-out/
 
       - name: Upload metrics.json to release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           files: metrics-out/metrics.json
