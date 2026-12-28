@@ -87,7 +87,7 @@ jobs:
     name: Docs
     needs: [changes]
     if: needs.changes.outputs.docs == 'true'
-    uses: anolishq/.github/.github/workflows/docs-check.yml@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3
+    uses: anolishq/.github/.github/workflows/docs-check.yml@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3
 
   python-lint:
     name: Python Linting (ruff)
@@ -228,7 +228,7 @@ jobs:
           sudo apt-get install -y ninja-build g++
 
       - name: Setup vcpkg
-        uses: anolishq/.github/.github/actions/setup-vcpkg@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
+        uses: anolishq/.github/.github/actions/setup-vcpkg@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3.8
         with:
           r2-endpoint: ${{ vars.VCPKG_R2_ENDPOINT }}
           r2-bucket: ${{ vars.VCPKG_R2_BUCKET }}
@@ -300,7 +300,7 @@ jobs:
           sudo apt-get install -y ninja-build g++
 
       - name: Setup vcpkg
-        uses: anolishq/.github/.github/actions/setup-vcpkg@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
+        uses: anolishq/.github/.github/actions/setup-vcpkg@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3.8
         with:
           r2-endpoint: ${{ vars.VCPKG_R2_ENDPOINT }}
           r2-bucket: ${{ vars.VCPKG_R2_BUCKET }}
@@ -387,7 +387,7 @@ jobs:
           sudo apt-get install -y ninja-build g++ python3
 
       - name: Setup vcpkg
-        uses: anolishq/.github/.github/actions/setup-vcpkg@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
+        uses: anolishq/.github/.github/actions/setup-vcpkg@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3.8
         with:
           r2-endpoint: ${{ vars.VCPKG_R2_ENDPOINT }}
           r2-bucket: ${{ vars.VCPKG_R2_BUCKET }}
@@ -426,7 +426,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup vcpkg
-        uses: anolishq/.github/.github/actions/setup-vcpkg@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
+        uses: anolishq/.github/.github/actions/setup-vcpkg@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3.8
         with:
           r2-endpoint: ${{ vars.VCPKG_R2_ENDPOINT }}
           r2-bucket: ${{ vars.VCPKG_R2_BUCKET }}
@@ -455,7 +455,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup vcpkg
-        uses: anolishq/.github/.github/actions/setup-vcpkg@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
+        uses: anolishq/.github/.github/actions/setup-vcpkg@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3.8
         with:
           r2-endpoint: ${{ vars.VCPKG_R2_ENDPOINT }}
           r2-bucket: ${{ vars.VCPKG_R2_BUCKET }}
@@ -489,7 +489,7 @@ jobs:
           sudo apt-get install -y ninja-build g++ graphviz
 
       - name: Setup vcpkg
-        uses: anolishq/.github/.github/actions/setup-vcpkg@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
+        uses: anolishq/.github/.github/actions/setup-vcpkg@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3.8
         with:
           r2-endpoint: ${{ vars.VCPKG_R2_ENDPOINT }}
           r2-bucket: ${{ vars.VCPKG_R2_BUCKET }}
@@ -515,7 +515,7 @@ jobs:
   version-sync:
     needs: [changes]
     if: needs.changes.outputs.code == 'true'
-    uses: anolishq/.github/.github/workflows/version-sync.yml@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3
+    uses: anolishq/.github/.github/workflows/version-sync.yml@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3
     with:
       python-version: '3.12'
       working-directory: '.'
@@ -543,7 +543,7 @@ jobs:
     if: needs.changes.outputs.cpp == 'true'
     permissions:
       contents: read
-    uses: anolishq/.github/.github/workflows/clang-tidy-diff.yml@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3.7
+    uses: anolishq/.github/.github/workflows/clang-tidy-diff.yml@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3.8
     secrets: inherit
     with:
       # Ignored since setup-vcpkg v3: the preset decides the triplet.
@@ -566,7 +566,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - uses: anolishq/.github/.github/actions/require-needs-passed@d6a4ef6b37d19bf0b2a3e23db505014ed21b74f1 # v3
+      - uses: anolishq/.github/.github/actions/require-needs-passed@940f42859d1c3b4ad485cf620f63e197a18d5228 # v3
         with:
           results: ${{ join(needs.*.result, ' ') }}
       - name: Pass
